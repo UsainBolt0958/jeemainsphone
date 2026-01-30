@@ -1,0 +1,1287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>YASH TESTING AGENCY | Official Portal</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+    <style>
+        :root {
+            --primary: #4c80b8; --primary-dark: #4c7aae;
+            --success: #28a745; --danger: #dc3545; --warning: #ffc107;
+            --purple: #6f42c1; --light: #f8f9fa; --dark: #343a40;
+            --border: #dee2e6; --shadow: 0 4px 12px rgba(0,0,0,0.08);
+        }
+        * { box-sizing: border-box; outline: none; }
+        
+        /* --- LAYOUT FOUNDATION --- */
+        body { margin: 0; padding: 0; height: 100vh; width: 100vw; font-family: 'Inter', sans-serif; background: #fff; user-select: none; display: flex; flex-direction: column; overflow: hidden; }
+
+        .hidden { display: none !important; }
+        .fade-in { animation: fadeIn 0.3s ease-in-out; }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+        /* --- LOGIN SCREEN --- */
+        .auth-container { flex: 1; display: flex; align-items: center; justify-content: center; background: #f0f2f5; width: 100%; height: 100%; position: absolute; z-index: 50; }
+        .auth-card { background: #fff; padding: 40px; border-radius: 12px; box-shadow: var(--shadow); width: 450px; text-align: center; }
+        .auth-logo { font-size: 24px; font-weight: 800; color: var(--primary); margin-bottom: 10px; }
+        .auth-field { width: 100%; padding: 12px; border: 1px solid var(--border); border-radius: 6px; margin-bottom: 15px; font-size: 14px; transition: border 0.2s; }
+        .auth-field:focus { border-color: var(--primary); }
+        .auth-btn { width: 100%; padding: 12px; background: var(--primary); color: #fff; border: none; border-radius: 6px; font-weight: 600; cursor: pointer; transition: 0.2s; }
+        .auth-btn:hover { background: var(--primary-dark); }
+
+        /* --- HOME SCREEN --- */
+        .home-wrapper { flex: 1; display: flex; flex-direction: column; background: #fff; height: 100%; width: 100%; overflow: hidden; }
+        .home-header { height: 70px; background: var(--primary); color: #fff; display: flex; justify-content: space-between; align-items: center; padding: 0 30px; border-bottom: 3px solid var(--primary-dark); flex-shrink: 0; }
+        .home-brand { font-size: 22px; font-weight: 800; cursor:pointer; }
+        .home-user-info { display: flex; align-items: center; gap: 12px; }
+        .home-avatar { width: 45px; height: 45px; background: rgba(255,255,255,0.2); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 18px; border: 2px solid rgba(255,255,255,0.4); }
+        .logout-btn { background: rgba(0,0,0,0.2); border: none; color: #fff; padding: 5px 10px; border-radius: 4px; font-size: 12px; cursor: pointer; margin-right: 10px; }
+        .logout-btn:hover { background: rgba(0,0,0,0.4); }
+
+        .home-body { flex: 1; padding: 40px; overflow-y: auto; max-width: 1200px; margin: 0 auto; width: 100%; }
+        .home-title { font-size: 32px; font-weight: 700; color: #333; margin-bottom: 40px; text-align: center; }
+        
+        .test-card { background: #fff; border: 2px solid #e5e7eb; border-radius: 8px; padding: 40px; margin-bottom: 40px; box-shadow: 0 2px 8px rgba(0,0,0,0.05); }
+        .test-card-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px; padding-bottom: 20px; border-bottom: 2px solid #f3f4f6; }
+        .test-name { font-size: 24px; font-weight: 700; color: var(--primary); }
+        .test-status-badge { padding: 8px 20px; border-radius: 6px; font-weight: 600; font-size: 13px; letter-spacing: 0.5px; }
+        .badge-upcoming { background: #fff3cd; color: #856404; border: 1px solid #ffc107; }
+        .badge-live { background: #d1fae5; color: #065f46; border: 1px solid #10b981; }
+        .badge-closed { background: #fee2e2; color: #991b1b; border: 1px solid #dc2626; }
+        
+        .test-info-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 25px; margin-bottom: 30px; }
+        .info-box { text-align: center; padding: 20px; background: #f9fafb; border-radius: 6px; border: 1px solid #e5e7eb; }
+        .info-label { font-size: 12px; color: #6b7280; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 8px; font-weight: 600; }
+        .info-value { font-size: 18px; color: #111827; font-weight: 700; }
+        
+        .test-actions { text-align: center; }
+        .start-btn { padding: 15px 50px; font-size: 16px; font-weight: 700; border: none; border-radius: 6px; cursor: pointer; transition: all 0.2s; letter-spacing: 0.5px; }
+        .start-btn.active { background: var(--success); color: #fff; }
+        .start-btn.active:hover { background: #218838; transform: translateY(-1px); box-shadow: 0 4px 12px rgba(40, 167, 69, 0.3); }
+        .start-btn.resume { background: var(--purple); color: #fff; }
+        .start-btn.resume:hover { background: #5a32a3; }
+        .start-btn.disabled { background: #e5e7eb; color: #9ca3af; cursor: not-allowed; }
+        
+        .attempts-section { margin-top: 50px; border-top: 2px solid #eee; padding-top: 30px; }
+        .attempts-header { font-size: 20px; font-weight: 700; color: #333; margin-bottom: 20px; padding-bottom: 10px; display: flex; align-items: center; gap: 10px; }
+        
+        .empty-state { text-align: center; padding: 30px; color: #888; background: #f9f9f9; border-radius: 8px; font-style: italic; }
+        
+        .attempt-item { background: #fff; border: 1px solid #e5e7eb; border-left: 4px solid var(--primary); border-radius: 6px; padding: 20px; margin-bottom: 15px; display: flex; justify-content: space-between; align-items: center; transition: box-shadow 0.2s; }
+        .attempt-item:hover { box-shadow: 0 5px 15px rgba(0,0,0,0.05); }
+        .attempt-info { flex: 1; }
+        .attempt-title { font-size: 16px; font-weight: 600; color: #333; margin-bottom: 12px; }
+        .attempt-stats { display: flex; gap: 40px; }
+        .stat-item { text-align: left; }
+        .stat-value { font-size: 20px; font-weight: 700; color: var(--primary); }
+        .stat-label { font-size: 11px; color: #6b7280; text-transform: uppercase; font-weight: 600; margin-top: 2px; }
+        .view-btn { padding: 8px 20px; background: #fff; border: 2px solid var(--primary); color: var(--primary); border-radius: 6px; font-weight: 600; cursor: pointer; transition: 0.2s; font-size: 13px; }
+        .view-btn:hover { background: var(--primary); color: #fff; }
+
+        /* --- INSTRUCTIONS SCREEN --- */
+        .inst-wrapper { flex: 1; display: flex; flex-direction: column; background: #fff; height: 100%; overflow: hidden; }
+        .inst-header { height: 70px; background: var(--primary); color: #fff; display: flex; justify-content: space-between; align-items: center; padding: 0 30px; flex-shrink: 0; }
+        .inst-body { flex: 1; padding: 40px; overflow-y: auto; max-width: 1000px; margin: 0 auto; line-height: 1.6; color: #333; font-size: 14px; }
+        .inst-body h3 { border-bottom: 2px solid #eee; padding-bottom: 10px; margin-top: 30px; }
+        .inst-body li { margin-bottom: 8px; }
+        .inst-box { border-top: 1px solid var(--border); padding: 20px; background: #f8f9fa; display: flex; align-items: center; justify-content: space-between; flex-shrink: 0; }
+        .proceed-btn { background: var(--success); color: #fff; border: none; padding: 12px 40px; border-radius: 6px; font-weight: 700; cursor: pointer; font-size: 16px; transition: 0.2s; }
+        .proceed-btn:hover { background: #218838; }
+        .lang-select { padding: 8px; border-radius: 4px; border: 1px solid #ccc; }
+
+        /* --- EXAM SCREEN (FIXED LAYOUT) --- */
+        #scr-exam { height: 100%; display: flex; flex-direction: column; }
+        
+        .top-bar { height: 60px; background: #fff; border-bottom: 2px solid var(--primary); display: flex; justify-content: space-between; align-items: center; padding: 0 20px; flex-shrink: 0; }
+        .brand-title { font-weight: 800; font-size: 20px; color: var(--primary); }
+        .timer-badge { background: #fff; border: 1px solid var(--danger); color: var(--danger); padding: 5px 15px; border-radius: 4px; font-weight: 700; font-family: monospace; font-size: 18px; min-width: 100px; text-align: center; }
+
+        .nav-strip { height: 45px; background: #f1f3f5; border-bottom: 1px solid var(--border); display: flex; flex-shrink: 0; }
+        .nav-title { background: #fff; padding: 0 15px; font-weight: 600; display: flex; align-items: center; border-right: 1px solid var(--border); font-size: 13px; }
+        .nav-scroll { flex: 1; display: flex; overflow-x: auto; }
+        .nav-btn { padding: 0 20px; border: none; background: transparent; border-right: 1px solid var(--border); color: var(--primary); font-size: 12px; font-weight: 700; cursor: pointer; display: flex; align-items: center; gap: 6px; white-space: nowrap; transition: background 0.2s; }
+        .nav-btn:hover { background: #e9ecef; }
+        .nav-btn.active { background: var(--primary); color: #fff; }
+
+        /* THE MAIN EXAM CONTAINER */
+        .main-area { display: flex; flex: 1; overflow: hidden; height: 100%; }
+        
+        /* LEFT SIDE: QUESTION AREA */
+        .q-section { flex: 1; display: flex; flex-direction: column; border-right: 5px solid #e9ecef; overflow: hidden; min-width: 0; transition: flex 0.3s; }
+        .q-header { padding: 12px 25px; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; font-weight: 600; background: #fff; flex-shrink: 0; }
+        .q-scroll { flex: 1; overflow-y: auto; padding: 30px; background: #fff; }
+        
+        .foot-bar { height: 70px; border-top: 1px solid var(--border); background: #fff; display: flex; justify-content: space-between; align-items: center; padding: 0 25px; flex-shrink: 0; }
+        
+        /* RIGHT SIDE: PALETTE PANEL (COLLAPSIBLE) */
+        .side-panel { 
+            width: 320px; 
+            min-width: 320px; 
+            background: #f8f9fa; 
+            display: flex; 
+            flex-direction: column; 
+            flex-shrink: 0; 
+            border-left: 1px solid var(--border); 
+            height: 100%; 
+            z-index: 10;
+            transition: margin-right 0.3s ease-in-out;
+        }
+        
+        /* HIDDEN STATE FOR PALETTE */
+        .side-panel.collapsed {
+            margin-right: -320px;
+        }
+
+        .user-info { background: #fff; padding: 15px; display: flex; align-items: center; gap: 12px; border-bottom: 1px solid var(--border); flex-shrink: 0; }
+        .user-icon { width: 40px; height: 40px; background: #e9ecef; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 18px; color: #666; }
+        
+        .leg-grid { padding: 15px; background: #fff; border-bottom: 1px solid var(--border); font-size: 11px; flex-shrink: 0; }
+        .leg-row { display: flex; justify-content: space-between; margin-bottom: 8px; }
+        .leg-item { display: flex; align-items: center; gap: 8px; color: #555; font-weight: 500; }
+
+        .pal-head { background: var(--primary); color: #fff; padding: 10px 15px; font-weight: 600; font-size: 13px; flex-shrink: 0; }
+        /* PALETTE SCROLL AREA */
+        .pal-scroll { flex: 1; overflow-y: auto; padding: 15px; } 
+        .pal-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+        
+        /* SUBMIT BUTTON AREA (Fixed at bottom) */
+        .submit-area { padding: 15px; background: #fff; border-top: 1px solid var(--border); flex-shrink: 0; }
+
+        /* ELEMENTS */
+        .q-img-box { border: 1px solid var(--border); padding: 10px; margin-bottom: 20px; border-radius: 6px; min-height: 100px; display: flex; align-items: center; justify-content: center; background: #fafafa; }
+        .q-img-box img { max-width: 100%; display: block; }
+
+        .opt-label { display: flex; align-items: center; gap: 15px; padding: 15px; border: 1px solid var(--border); margin-bottom: 10px; border-radius: 6px; cursor: pointer; transition: 0.1s; }
+        .opt-label:hover { background: #f8f9fa; border-color: var(--primary); }
+        .opt-label.selected { background: #e7f1ff; border-color: var(--primary); font-weight: 600; }
+
+        .kp-box { width: 260px; background: #222; padding: 15px; border-radius: 10px; margin-top: 20px; }
+        .kp-screen { background: #000; color: #0f0; font-family: monospace; font-size: 24px; text-align: right; padding: 10px; margin-bottom: 10px; border: 1px solid #444; height: 50px; border-radius: 4px; }
+        .kp-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+        .kp-btn { padding: 12px; background: #333; color: #fff; border: 1px solid #444; font-weight: bold; cursor: pointer; border-radius: 4px; font-size: 16px; }
+        .kp-back { grid-column: span 3; background: var(--danger); border-color: var(--danger); }
+
+        .btn-toggle {
+            background: #eee; border: 1px solid #ccc; border-radius: 4px; cursor: pointer; font-size: 14px; padding: 5px 10px; margin-left: 10px; font-weight: bold;
+        }
+        .btn-toggle:hover { background: #ddd; }
+
+        .shp { width: 28px; height: 24px; color: #fff; font-weight: 700; font-size: 11px; display: flex; align-items: center; justify-content: center; }
+        .s-grn { background: var(--success); clip-path: polygon(15% 0, 85% 0, 100% 50%, 85% 100%, 15% 100%, 0% 50%); }
+        .s-red { background: var(--danger); clip-path: polygon(0 0, 100% 0, 100% 80%, 50% 100%, 0 80%); }
+        .s-gry { background: #fff; color: #333; border: 1px solid #ccc; border-radius: 3px; }
+        .s-prp { background: var(--purple); border-radius: 50%; }
+        .s-prp-t { background: var(--purple); border-radius: 50%; position: relative; }
+        .s-prp-t::after { content: '✓'; position: absolute; bottom: 0; right: 0; color: #0f0; font-size: 9px; background: rgba(0,0,0,0.2); border-radius: 50%; padding: 1px; }
+
+        .q-btn { height: 36px; background: #fff; border: 1px solid #ccc; cursor: pointer; font-weight: 600; border-radius: 4px; transition: transform 0.1s; position: relative; font-size: 13px; }
+        .q-btn.active { border: 2px solid #000; transform: scale(1.05); z-index: 5; box-shadow: 0 2px 5px rgba(0,0,0,0.2); }
+        .q-btn.ans { background: var(--success); color: #fff; border: none; clip-path: polygon(15% 0, 85% 0, 100% 50%, 85% 100%, 15% 100%, 0% 50%); border-radius: 0; }
+        .q-btn.nans { background: var(--danger); color: #fff; border: none; clip-path: polygon(0 0, 100% 0, 100% 80%, 50% 100%, 0 80%); border-radius: 0; }
+        .q-btn.mark { background: var(--purple); color: #fff; border: none; border-radius: 50%; }
+        .q-btn.mark-ans { background: var(--purple); color: #fff; border: none; border-radius: 50%; }
+        .q-btn.mark-ans::after { content: '✓'; position: absolute; bottom: 2px; right: 8px; color: #0f0; font-size: 10px; }
+
+        /* RESULT DASHBOARD */
+        .res-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: #f4f6f9; z-index: 9999; overflow-y: auto; display: none; }
+        .res-container { max-width: 1000px; margin: 40px auto; padding-bottom: 40px; }
+        .res-header { text-align: center; margin-bottom: 30px; }
+        .res-header h1 { color: var(--primary); margin: 0; font-size: 28px; }
+        
+        .res-tabs { display: flex; justify-content: center; gap: 10px; margin-bottom: 30px; }
+        .res-tab { padding: 10px 25px; border: 1px solid var(--border); background: #fff; border-radius: 20px; cursor: pointer; font-weight: 600; color: #666; transition: 0.2s; }
+        .res-tab:hover { background: #f1f3f5; }
+        .res-tab.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+        .res-content-box { display: none; }
+        .res-content-box.active { display: block; }
+
+        .score-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-bottom: 30px; }
+        .score-card { background: #fff; padding: 25px; border-radius: 12px; box-shadow: var(--shadow); text-align: center; border-top: 4px solid var(--primary); }
+        .score-val { font-size: 32px; font-weight: 800; margin-top: 10px; color: #333; }
+        .score-val.grn { color: var(--success); } .score-val.blu { color: var(--primary); }
+
+        .chart-row { display: flex; gap: 20px; margin-bottom: 30px; }
+        .chart-box { flex: 1; background: #fff; padding: 20px; border-radius: 12px; box-shadow: var(--shadow); }
+
+        .download-btn { background: var(--primary); color: #fff; width: 100%; padding: 15px; font-size: 16px; border: none; border-radius: 8px; font-weight: bold; cursor: pointer; margin-top: 20px; display: flex; align-items: center; justify-content: center; gap: 10px; transition: 0.2s; }
+        .download-btn:hover { background: var(--primary-dark); }
+        
+        .reset-btn { background: #fff; border: 2px solid var(--danger); color: var(--danger); width: 100%; padding: 15px; font-size: 16px; border-radius: 8px; font-weight: bold; cursor: pointer; margin-top: 15px; transition: 0.2s; }
+        .reset-btn:hover { background: #fff5f5; }
+
+        /* OFFICIAL SCORE CARD OVERLAY (A4) - FIX ZOOM */
+        #scr-scorecard-overlay { 
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%; 
+            background: rgba(0,0,0,0.8); z-index: 10000; display: none; 
+            justify-content: center; align-items: flex-start; /* changed from center to flex-start to allow scrolling */
+            overflow-y: auto; padding: 40px 0; 
+        }
+        .sc-close { position: fixed; top: 20px; right: 20px; color: #fff; font-size: 30px; cursor: pointer; z-index: 10001; }
+        
+        /* A4 Sheet scaling fix */
+        .a4-sheet { 
+            width: 210mm; min-height: 297mm; background: #fff; padding: 10mm; 
+            box-shadow: 0 0 20px #000; font-family: 'Arial', sans-serif; position: relative; 
+            margin-bottom: 20px; 
+            /* Auto-scale for smaller screens */
+            transform-origin: top center;
+        }
+        
+        /* Media query for auto-zoom */
+        @media (max-width: 850px) {
+            .a4-sheet { transform: scale(0.6); margin-top: -50px; }
+        }
+        @media (max-width: 500px) {
+            .a4-sheet { transform: scale(0.4); margin-top: -100px; }
+        }
+        
+        /* Score Card Specifics */
+        .sc-header { display: flex; border-bottom: 2px solid #000; padding-bottom: 10px; margin-bottom: 15px; align-items: center; }
+        .sc-table { width: 100%; border-collapse: collapse; margin-bottom: 15px; font-size: 11px; color: #000; }
+        .sc-table td, .sc-table th { border: 1px solid #000; padding: 6px; }
+        .sc-table th { background: #f0f0f0; text-align: left; width: 20%; }
+        .sc-marks-table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 11px; text-align: center; color: #000; }
+        .sc-marks-table th { border: 1px solid #000; background: #f0f0f0; padding: 8px; }
+        .sc-marks-table td { border: 1px solid #000; padding: 8px; font-weight: bold; }
+        .cutoff-table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 10px; text-align: center; color: #000; }
+        .cutoff-table th { border: 1px solid #000; background: #f0f0f0; padding: 5px; }
+        .cutoff-table td { border: 1px solid #000; padding: 5px; font-weight: bold; }
+        .watermark-nta { position: absolute; top: 40%; left: 50%; transform: translate(-50%, -50%) rotate(-45deg); font-size: 80px; color: rgba(0,0,0,0.05); font-weight: bold; white-space: nowrap; pointer-events: none; }
+
+        .ana-table { width: 100%; border-collapse: collapse; background: #fff; border-radius: 8px; overflow: hidden; box-shadow: var(--shadow); }
+        .ana-table th { background: #f1f3f5; padding: 15px; text-align: left; border-bottom: 2px solid var(--border); font-size: 14px; color: #555; }
+        .ana-table td { padding: 15px; border-bottom: 1px solid var(--border); color: #333; }
+
+        /* HOVER TOOLTIP */
+        #tt-box { position: absolute; display: none; background: #fff; border: 1px solid #ccc; box-shadow: 0 5px 15px rgba(0,0,0,0.2); z-index: 9000; width: 220px; font-size: 12px; pointer-events: none; border-radius: 4px; overflow: hidden; }
+        .tt-row { display: flex; align-items: center; gap: 10px; margin-bottom: 5px; padding: 5px 10px; }
+        .dot { width: 10px; height: 10px; border-radius: 2px; }
+
+        /* MODALS */
+        .modal-wrap { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.6); z-index: 2000; display: none; justify-content: center; align-items: center; backdrop-filter: blur(2px); }
+        .modal-win { background: #fff; width: 90%; height: 90%; border-radius: 8px; display: flex; flex-direction: column; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,0.2); }
+        .modal-top { background: var(--primary); color: #fff; padding: 15px 20px; display: flex; justify-content: space-between; align-items: center; }
+        .modal-content { flex: 1; overflow-y: auto; padding: 25px; background: #f8f9fa; }
+        .sol-item { background: #fff; padding: 20px; margin-bottom: 15px; border-radius: 8px; border: 1px solid #e0e0e0; border-left: 5px solid #ccc; }
+        .sol-item.cor { border-left-color: var(--success); } .sol-item.wro { border-left-color: var(--danger); }
+        .qp-item { border-bottom: 1px solid #ccc; padding: 15px; display: flex; gap: 15px; }
+    </style>
+</head>
+<body oncontextmenu="return false;">
+
+    <div id="scr-login" class="auth-container">
+        <div class="auth-card fade-in">
+            <div class="auth-logo">YASH TESTING AGENCY</div>
+            <p style="color:#666; margin-bottom:30px;">Premium Examination Portal</p>
+            <input type="text" class="auth-field" id="u-name" placeholder="Candidate Name (Mandatory)">
+            <input type="text" class="auth-field" id="u-id" placeholder="Application Number (Mandatory)">
+            <input type="password" class="auth-field" value="password" placeholder="Password">
+            <button class="auth-btn" type="button" onclick="tryLogin()">Login</button>
+        </div>
+    </div>
+
+    <div id="scr-home" class="home-wrapper" style="display:none;">
+        <header class="home-header">
+            <div class="home-brand">YASH TESTING AGENCY</div>
+            <div class="home-user-info">
+                <div style="text-align:right;">
+                    <button class="logout-btn" onclick="doLogout()">Logout</button>
+                    <div style="display:inline-block; vertical-align:middle; text-align:right;">
+                        <div style="font-weight:700; font-size:14px;" id="disp-uname-home">CANDIDATE</div>
+                        <div style="font-size:11px; opacity:0.9;" id="lbl-uid-home">ID: ...</div>
+                    </div>
+                </div>
+                <div class="home-avatar"><i class="fa-solid fa-user"></i></div>
+            </div>
+        </header>
+        
+        <div class="home-body fade-in">
+            <h1 class="home-title">Examination Dashboard</h1>
+
+            <div class="test-card">
+                <div class="test-card-header">
+                    <div class="test-name">JEE (Main) Mock Test - 2026</div>
+                    <div class="test-status-badge" id="test-status-badge">UPCOMING</div>
+                </div>
+
+                <div class="test-info-grid">
+                    <div class="info-box">
+                        <div class="info-label">Test Date</div>
+                        <div class="info-value">30 January 2026</div>
+                    </div>
+                    <div class="info-box">
+                        <div class="info-label">Duration</div>
+                        <div class="info-value">180 Minutes</div>
+                    </div>
+                    <div class="info-box">
+                        <div class="info-label">Total Questions</div>
+                        <div class="info-value">75 Questions</div>
+                    </div>
+                </div>
+
+                <div class="test-info-grid">
+                    <div class="info-box">
+                        <div class="info-label">Test Window</div>
+                        <div class="info-value" style="font-size:15px;">06:00 AM - 10:00 PM</div>
+                    </div>
+                    <div class="info-box">
+                        <div class="info-label">Marking Scheme</div>
+                        <div class="info-value" style="font-size:15px;">+4 / -1</div>
+                    </div>
+                    <div class="info-box">
+                        <div class="info-label">Total Marks</div>
+                        <div class="info-value">300</div>
+                    </div>
+                </div>
+
+                <div class="test-actions">
+                    <button class="start-btn disabled" type="button" id="start-test-btn" onclick="goToInstructions()">TEST NOT AVAILABLE</button>
+                    <p style="margin-top:15px; color:#6b7280; font-size:13px;" id="test-time-info">Test will be available on 30 January 2026 from 06:00 AM to 10:00 PM</p>
+                </div>
+            </div>
+
+            <div class="attempts-section" id="attempts-section">
+                <div class="attempts-header">
+                    <i class="fa-solid fa-clock-rotate-left"></i> Previous Attempts & Results
+                </div>
+                <div id="attempts-list">
+                    <div class="empty-state">No previous attempts found. Start the test to see results here.</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="scr-instruct" class="inst-wrapper" style="display:none;">
+        <div class="inst-header">
+            <span style="font-weight:700; font-size:18px;">Instructions</span>
+            <span style="font-size:14px">User: <span id="disp-uname-inst"></span></span>
+        </div>
+        <div class="inst-body fade-in">
+            <h3 style="color:var(--primary); text-align:center; text-decoration:underline;">Please read the instructions carefully</h3>
+            <p><strong>General Instructions:</strong></p>
+            <ol>
+                <li>Total duration of examination is <strong>180 minutes</strong>.</li>
+                <li>The clock will be set at the server. The countdown timer in the top right corner of screen will display the remaining time available for you to complete the examination. When the timer reaches zero, the examination will end by itself. You will not be required to end or submit your examination.</li>
+                <li>The Question Palette displayed on the right side of screen will show the status of each question using one of the following symbols:
+                    <ul style="list-style:none; padding:10px 0;">
+                        <li style="margin:5px 0;"><span class="shp s-gry" style="display:inline-block; vertical-align:middle;"></span> You have not visited the question yet.</li>
+                        <li style="margin:5px 0;"><span class="shp s-red" style="display:inline-block; vertical-align:middle;"></span> You have not answered the question.</li>
+                        <li style="margin:5px 0;"><span class="shp s-grn" style="display:inline-block; vertical-align:middle;"></span> You have answered the question.</li>
+                        <li style="margin:5px 0;"><span class="shp s-prp" style="display:inline-block; vertical-align:middle;"></span> You have NOT answered the question, but have marked the question for review.</li>
+                        <li style="margin:5px 0;"><span class="shp s-prp-t" style="display:inline-block; vertical-align:middle;"></span> The question(s) "Answered and Marked for Review" will be considered for evaluation.</li>
+                    </ul>
+                </li>
+                <li>You can click on the ">" arrow which appears to the left of question palette to collapse the question palette thereby maximizing the question window.</li>
+                <li>This is a computer-based test (CBT). You are not allowed to carry any electronic devices inside the examination hall.</li>
+                <li>Rough sheets are provided at your desk. You must drop the rough sheets in the drop box before leaving.</li>
+                <li>Calculators, Log Tables, and Mobile Phones are strictly prohibited.</li>
+                <li>The test will automatically submit when the timer reaches 00:00.</li>
+                <li>Each correct answer carries 4 marks.</li>
+                <li>Each incorrect answer deducts 1 mark (Negative Marking).</li>
+                <li>Unanswered questions carry 0 marks.</li>
+                <li>Questions marked for review will be evaluated only if they are answered.</li>
+                <li>Ensure you are sitting at the correct terminal allocated to your Roll Number.</li>
+                <li>Do not touch the wires or cables connected to the system.</li>
+                <li>In case of any system failure, immediately raise your hand to alert the invigilator.</li>
+                <li>Any attempt to cheat or use unfair means will result in immediate disqualification.</li>
+                <li>You cannot leave the examination hall until the full duration of the test is over.</li>
+                <li>Please verify your photo and details on the screen before starting.</li>
+                <li>Use the 'Clear Response' button to deselect an option.</li>
+                <li>Use the 'Mark for Review & Next' button to bookmark a question for later.</li>
+                <li>Use the 'Save & Next' button to save your answer and move to the next question.</li>
+                <li>You can navigate between sections (Physics, Chemistry, Mathematics) at any time.</li>
+                <li>The server time is final and binding.</li>
+                <li>Candidates found violating any rules will be debarred from future exams.</li>
+                <li>Clicking on the question number in the palette allows you to jump directly to that question.</li>
+                <li>Ensure you have signed the attendance sheet.</li>
+                <li>Water bottles must be transparent.</li>
+                <li>All the best for your examination!</li>
+            </ol>
+        </div>
+        
+        <div class="inst-box">
+            <div style="display:flex; align-items:center; gap:15px;">
+                <select id="lang-sel" class="lang-select">
+                    <option value="">-- Choose Language --</option>
+                    <option value="en">English</option>
+                    <option value="hi">Hindi</option>
+                </select>
+                <input type="checkbox" id="chk-agree" style="transform:scale(1.5);">
+                <label for="chk-agree" style="font-size:14px; cursor:pointer;">I have read and understood the instructions.</label>
+            </div>
+            <button class="proceed-btn" type="button" onclick="tryStart()">PROCEED</button>
+        </div>
+    </div>
+
+    <div id="scr-exam" style="display:none; height:100%; flex-direction:column;">
+        <header class="top-bar">
+            <div style="display:flex; align-items:center; gap:15px;">
+                <div class="brand-title">YASH TESTING AGENCY</div>
+                <div style="background:#333; color:#fff; padding:4px 8px; border-radius:4px; font-size:12px; font-weight:700;">Mock Test</div>
+            </div>
+            <div style="display:flex; align-items:center; gap:15px;">
+                <button class="btn" type="button" onclick="openQP()">📄 QP</button>
+                <button class="btn-toggle" type="button" onclick="togglePanel()">></button> <div class="timer-badge" id="timer-box">Time Left: <span id="time-disp">180:00</span></div>
+            </div>
+        </header>
+
+        <div class="nav-strip">
+            <div class="nav-title">Sections</div>
+            <div class="nav-scroll">
+                <button class="nav-btn active" data-s="PHYSICS" data-c="A">PHYSICS : SECTION A</button>
+                <button class="nav-btn" data-s="PHYSICS" data-c="B">PHYSICS : SECTION B</button>
+                <button class="nav-btn" data-s="CHEMISTRY" data-c="A">CHEMISTRY : SECTION A</button>
+                <button class="nav-btn" data-s="CHEMISTRY" data-c="B">CHEMISTRY : SECTION B</button>
+                <button class="nav-btn" data-s="MATHEMATICS" data-c="A">MATHEMATICS : SECTION A</button>
+                <button class="nav-btn" data-s="MATHEMATICS" data-c="B">MATHEMATICS : SECTION B</button>
+            </div>
+        </div>
+
+        <div class="main-area">
+            <main class="q-section">
+                <div class="q-header">
+                    <span style="font-size:18px;" id="lbl-qno">Question No. 1</span>
+                    <div style="font-size:13px; color:#666;">Marks: <span style="color:var(--success); font-weight:700;">+4</span> / <span style="color:var(--danger); font-weight:700;">-1</span></div>
+                </div>
+                <div class="q-scroll" id="q-area">
+                    <div class="q-img-box"><img id="q-img" src="" alt="Question" onerror="this.src='https://via.placeholder.com/800x150?text=Question+Image+Not+Found'"></div>
+                    <div id="inp-area"></div>
+                </div>
+                <footer class="foot-bar">
+                    <div>
+                        <button class="btn" type="button" onclick="act('mark')">Mark for Review & Next</button>
+                        <button class="btn" type="button" onclick="act('clear')">Clear Response</button>
+                    </div>
+                    <div>
+                        <button class="btn" type="button" onclick="act('prev')">Previous</button>
+                        <button class="btn btn-pri" type="button" onclick="act('save')">Save & Next</button>
+                    </div>
+                </footer>
+            </main>
+
+            <aside class="side-panel" id="side-panel">
+                <div class="user-info">
+                    <div class="user-icon"><i class="fa-solid fa-user"></i></div>
+                    <div><div style="font-weight:700; font-size:14px;" id="disp-uname-exam">CANDIDATE</div><div style="font-size:11px; color:#888;" id="lbl-uid">ID: ...</div></div>
+                </div>
+                <div class="leg-grid">
+                    <div class="leg-row"><div class="leg-item"><div class="shp s-grn" id="c-ans">0</div> Ans</div><div class="leg-item"><div class="shp s-red" id="c-nans">0</div> Not Ans</div></div>
+                    <div class="leg-row"><div class="leg-item"><div class="shp s-gry" id="c-nvis">0</div> Not Vis</div><div class="leg-item"><div class="shp s-prp" id="c-mrk">0</div> Marked</div></div>
+                    <div class="leg-row"><div class="leg-item"><div class="shp s-prp-t" id="c-mrka">0</div> Ans & Marked</div></div>
+                </div>
+                <div class="pal-head" id="lbl-pal">PHYSICS : SECTION A</div>
+                <div class="pal-scroll"><div class="pal-grid" id="pal-grid"></div></div>
+                
+                <div class="submit-area">
+                    <button class="auth-btn" type="button" onclick="finishExam()">SUBMIT TEST</button>
+                </div>
+            </aside>
+        </div>
+    </div>
+
+    <div id="scr-result" class="res-overlay">
+        <div class="res-container fade-in">
+            <div class="res-header">
+                <h1>PERFORMANCE REPORT</h1>
+                <p>Detailed Analysis & Solutions</p>
+            </div>
+            
+            <div class="res-tabs">
+                <button class="res-tab active" onclick="resTab('overview')">Overview</button>
+                <button class="res-tab" onclick="resTab('detailed')">Detailed Stats</button>
+                <button class="res-tab" onclick="openSolutions()">Solutions</button>
+            </div>
+
+            <div id="res-overview" class="res-content-box active">
+                <div class="score-grid">
+                    <div class="score-card"><h3>TOTAL SCORE</h3><div class="score-val" id="r-sc">0 <span style="font-size:16px; color:#999;">/ 300</span></div></div>
+                    <div class="score-card"><h3>PERCENTILE</h3><div class="score-val grn" id="r-pr">0.00</div></div>
+                    <div class="score-card"><h3>AIR (16L)</h3><div class="score-val blu" id="r-rk">N/A</div></div>
+                </div>
+
+                <div class="chart-row">
+                    <div class="chart-box"><h4>Accuracy</h4><canvas id="ch-acc"></canvas></div>
+                    <div class="chart-box"><h4>Subject Wise</h4><canvas id="ch-sub"></canvas></div>
+                </div>
+
+                <button class="download-btn" type="button" onclick="showOfficialScoreCard()">
+                    <i class="fa-solid fa-file-pdf"></i> DOWNLOAD OFFICIAL SCORE CARD
+                </button>
+                
+                <button class="reset-btn" type="button" onclick="goHome()">
+                    <i class="fa-solid fa-power-off"></i> Exit & Start New Test
+                </button>
+            </div>
+
+            <div id="res-detailed" class="res-content-box">
+                <table class="ana-table">
+                    <thead><tr><th>Subject</th><th>Attempted</th><th>Correct</th><th>Wrong</th><th>Score</th><th>Avg Time/Q</th></tr></thead>
+                    <tbody id="tbl-detailed"></tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <div id="scr-scorecard-overlay">
+        <span class="sc-close" onclick="document.getElementById('scr-scorecard-overlay').style.display='none'">&times;</span>
+        <div class="a4-sheet">
+            <div class="watermark-nta">YTA SCORE</div>
+            
+            <div class="sc-header">
+                <div style="width:60px; margin-right:15px;"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/1a/NTA_Logo.svg/1200px-NTA_Logo.svg.png" width="60"></div>
+                <div style="flex:1; text-align:center;">
+                    <div style="font-size:18px; font-weight:bold;">Yash Testing Agency (YTA)</div>
+                    <div style="font-size:14px; font-weight:bold; margin:5px 0;">Joint Entrance Examination (Main) - 2026 YTA SCORE</div>
+                    <div style="font-size:12px; font-weight:bold;">PAPER-1 (B.E./B.Tech.)</div>
+                </div>
+                <div id="qrcode" style="width:70px; height:70px;"></div>
+            </div>
+
+            <table class="sc-table">
+                <tr><th>Application No.</th><td id="sc-app">---</td><th>Roll No.</th><td>RJ06010045</td></tr>
+                <tr><th>Candidate's Name</th><td colspan="3" id="sc-name">---</td></tr>
+                <tr><th>Mother's Name</th><td colspan="3"></td></tr>
+                <tr><th>Father's Name</th><td colspan="3"></td></tr>
+                <tr><th>Category</th><td>GEN</td><th>PwD</th><td>NO</td></tr>
+                <tr><th>State of Eligibility</th><td>RAJASTHAN</td><th>Nationality</th><td>INDIAN</td></tr>
+            </table>
+
+            <table class="sc-marks-table">
+                <thead>
+                    <tr>
+                        <th style="text-align:left;">Subject</th>
+                        <th>YTA Score <span style="font-weight:normal; font-size:9px;">(Percentile)</span></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td style="text-align:left;">Physics</td><td id="sc-phy">0.0000000</td></tr>
+                    <tr><td style="text-align:left;">Chemistry</td><td id="sc-che">0.0000000</td></tr>
+                    <tr><td style="text-align:left;">Mathematics</td><td id="sc-mat">0.0000000</td></tr>
+                    <tr><td style="text-align:left;"><strong>Total</strong></td><td id="sc-tot"><strong>0.0000000</strong></td></tr>
+                </tbody>
+            </table>
+
+            <br>
+            <table class="sc-table">
+                <tr><th style="width:50%;">All India Rank (AIR)</th><td id="sc-rank">---</td></tr>
+            </table>
+
+            <div style="margin-top:10px; font-size:11px; font-weight:bold; margin-bottom:5px;">Category-wise Cut-off NTA Score for JEE (Advanced) - 2026 based on Paper-1 (B.E./B.Tech.):</div>
+            <table class="cutoff-table">
+                <thead>
+                    <tr>
+                        <th>Category</th>
+                        <th>General</th>
+                        <th>GEN-EWS</th>
+                        <th>OBC-NCL</th>
+                        <th>SC</th>
+                        <th>ST</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Cut-off Score</td>
+                        <td>93.78902</td>
+                        <td>81.89223</td>
+                        <td>80.38920</td>
+                        <td>64.29820</td>
+                        <td>51.05049</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div id="jee-status" style="margin-top:20px; font-size:14px; text-align:center; padding:10px; border:1px solid #333; font-weight:bold;">
+                </div>
+
+            <div style="margin-top:20px; font-size:10px; border-top:1px solid #000; padding-top:10px; color:#000;">
+                <strong>Dated: 29/01/2026</strong>
+                <div style="float:right; text-align:right; font-weight:bold;">
+                    Senior Director (YTA)<br>Yash Testing Agency
+                </div>
+                <br><br>
+                <p><strong>Note:</strong> YTA Score is not the same as percentage of marks obtained. It indicates the percentage of candidates who have scored EQUAL TO OR BELOW (same or lower raw scores) that particular candidate in that session.</p>
+            </div>
+        </div>
+    </div>
+
+    <div id="mod-qp" class="modal-wrap">
+        <div class="modal-win">
+            <div class="modal-top"><span>Question Paper</span><button onclick="closeQP()" style="background:none; border:none; color:#fff; font-size:20px; cursor:pointer;">×</button></div>
+            <div class="modal-content" id="qp-body"></div>
+        </div>
+    </div>
+
+    <div id="mod-sol" class="res-overlay" style="z-index:10000;">
+        <div class="res-container">
+            <div class="res-header"><h1>DETAILED SOLUTIONS</h1></div>
+            <div id="sol-body"></div>
+            <button class="auth-btn" style="display:block; margin:20px auto; max-width:300px;" onclick="closeSolutions()">Back to Result</button>
+        </div>
+    </div>
+
+    <div id="tt-box"><div class="tt-head" id="tt-h"></div><div class="tt-body"><div class="tt-row"><div class="dot" style="background:var(--success)"></div> Ans: <span id="t-a">0</span></div><div class="tt-row"><div class="dot" style="background:var(--danger)"></div> Not Ans: <span id="t-n">0</span></div><div class="tt-row"><div class="dot" style="background:#eee; border:1px solid #ccc"></div> Not Vis: <span id="t-v">0</span></div><div class="tt-row"><div class="dot" style="background:var(--purple)"></div> Mark: <span id="t-m">0</span></div></div></div>
+
+    <template id="tpl-kp">
+        <div class="kp-box"><div class="kp-screen" id="kp-val"></div><div class="kp-grid"><div class="kp-btn" onclick="kp('7')">7</div><div class="kp-btn" onclick="kp('8')">8</div><div class="kp-btn" onclick="kp('9')">9</div><div class="kp-btn" onclick="kp('4')">4</div><div class="kp-btn" onclick="kp('5')">5</div><div class="kp-btn" onclick="kp('6')">6</div><div class="kp-btn" onclick="kp('1')">1</div><div class="kp-btn" onclick="kp('2')">2</div><div class="kp-btn" onclick="kp('3')">3</div><div class="kp-btn" onclick="kp('0')">0</div><div class="kp-btn" onclick="kp('.')">.</div><div class="kp-btn" onclick="kp('-')">-</div><div class="kp-btn kp-back" onclick="kp('bk')">BACKSPACE</div></div></div>
+    </template>
+
+    <script>
+        const KEY = 'yta_prem_v1';
+        const S = ['PHYSICS', 'CHEMISTRY', 'MATHEMATICS'], C = ['A', 'B'];
+        
+        // --- SPECIAL DATA: FRIEND'S HISTORY ---
+        // Replace '26010045' with your friend's ACTUAL Application Number
+        const FRIEND_ID = "26010045"; 
+        const FRIEND_NAME = "FRIEND NAME"; // Put his name here
+
+        const PRELOADED_ATTEMPT = {
+            sc: 128,
+            p: "96.45210", // Calibrated percentile for 128
+            pPhy: "96.88412", // 35 Marks (Hard Difficulty)
+            pChe: "96.10234", // 43 Marks (Medium)
+            pMat: "96.22019", // 50 Marks (Easy)
+            r: 58402, // Approx Rank
+            cor: 35, // Approx correct count
+            att: 51, // Attempted 51
+            subS: {
+                PHYSICS: { m: 35, t: 3600 },
+                CHEMISTRY: { m: 43, t: 3600 },
+                MATHEMATICS: { m: 50, t: 3600 }
+            }
+        };
+        
+        // --- TREND ARRAY ---
+        const TREND = [
+            {m: 292, p: 99.995}, {m: 279, p: 99.99}, {m: 261, p: 99.98}, {m: 249, p: 99.95}, {m: 229, p: 99.93},
+            {m: 217, p: 99.90}, {m: 209, p: 99.80}, {m: 197, p: 99.60}, {m: 183, p: 99.40}, {m: 174, p: 99.30},
+            {m: 167, p: 99.00}, {m: 159, p: 98.50}, {m: 145, p: 97.50}, {m: 138, p: 97.30}, {m: 131, p: 97.00},
+            {m: 121, p: 96.00}, {m: 109, p: 95.00}, {m: 102, p: 94.00}, {m: 91, p: 93.00}, {m: 83, p: 92.00},
+            {m: 80, p: 91.00}, {m: 77, p: 90.00},
+            // Logically extrapolated trends for lower scores
+            {m: 70, p: 85.00}, {m: 60, p: 80.00}, {m: 50, p: 75.00}, {m: 40, p: 70.00},
+            {m: 30, p: 60.00}, {m: 20, p: 50.00}, {m: 10, p: 40.00}, {m: 0, p: 15.000}, {m: -20, p: 0.000}
+        ];
+
+        const TOTAL_CANDIDATES = 1629803;
+
+        // TEST WINDOW
+        const TEST_START = new Date('2025-01-01T06:00:00').getTime();
+        const TEST_END = new Date('2030-01-01T22:00:00').getTime();
+
+        const ANSWER_KEY = {
+            PHYSICS: { 
+                A: [3, 3, 0, 3, 0, 0, 0, 1, 2, 1, 3, 0, 0, 1, 1, 3, 2, 1, 3, 0], 
+                B: ["5", "3", "6", "8", "8"] 
+            },
+            CHEMISTRY: { 
+                A: [3, 2, 1, 2, 2, 0, 0, 1, 3, 2, 3, 0, 0, 0, 2, 0, 0, 0, 2, 1], 
+                B: ["19", "2", "5", "2", "0"] 
+            },
+            MATHEMATICS: { 
+                A: [3, 2, 2, 0, 0, 2, 0, 1, 3, 2, 3, 1, 3, 1, 0, 1, 2, 1, 3, 0], 
+                B: ["6", "45", "22", "0", "2"] 
+            }
+        };
+
+        const gen = (s,c) => { 
+            const A=c==='A'; 
+            return Array.from({length:A?20:5}, (_,i)=>({ 
+                id:i+1, img:`${s[0].toLowerCase()}${A?i+1:i+21}.png`, 
+                type:A?'MCQ':'NUM', st:'not-visited', sel:null, 
+                cor: ANSWER_KEY[s][c][i], 
+                t:0 
+            })); 
+        };
+        
+        let db; 
+        let timerInterval = null; 
+        let statusCheckInterval = null;
+
+        // --- STABILITY FIX: Auto-save on Close ---
+        window.addEventListener('beforeunload', () => {
+            if(db && db.state === 'exam' && !db.sub) {
+                save();
+            }
+        });
+
+        function initDB(uid) {
+            return { 
+                uid: uid, 
+                uname:"", 
+                tm:180*60, 
+                sub:false,
+                state: 'home', // 'home', 'instruct', 'exam', 'result'
+                cur:{s:'PHYSICS',c:'A',i:0}, 
+                res:null,
+                attempts: [],
+                data:{
+                    PHYSICS:{A:gen('PHYSICS','A'),B:gen('PHYSICS','B')},
+                    CHEMISTRY:{A:gen('CHEMISTRY','A'),B:gen('CHEMISTRY','B')},
+                    MATHEMATICS:{A:gen('MATHEMATICS','A'),B:gen('MATHEMATICS','B')}
+                } 
+            };
+        }
+
+        window.onload = () => {
+            const saved = JSON.parse(localStorage.getItem(KEY));
+            
+            // If active session exists, RESTORE it
+            if(saved && saved.uid) {
+                db = saved;
+                if(db.state === 'exam' && !db.sub) {
+                      navTo('exam');
+                      init();
+                } else if(db.state === 'instruct' && !db.sub) {
+                      navTo('instruct');
+                      document.getElementById('disp-uname-inst').innerText = db.uname;
+                } else if(db.state === 'result') {
+                      showResult(db.res);
+                } else {
+                      showHome(); // Default fallback
+                }
+            } else {
+                navTo('login');
+            }
+        };
+        
+        function navTo(id) {
+            document.querySelectorAll('body > div').forEach(d => { 
+                if(!['scr-scorecard-overlay','tt-box','mod-qp','mod-sol'].includes(d.id)) 
+                    d.style.display='none'; 
+            });
+            
+            const map = {'login':'scr-login', 'home':'scr-home', 'instruct':'scr-instruct', 'exam':'scr-exam', 'result':'scr-result'};
+            if(map[id]) {
+                document.getElementById(map[id]).style.display = (id==='result') ? 'block' : 'flex';
+                // Save state to DB if initialized
+                if(db) {
+                    db.state = id;
+                    save();
+                }
+            }
+        }
+
+        function tryLogin() {
+            const n = document.getElementById('u-name').value.trim();
+            const i = document.getElementById('u-id').value.trim();
+            
+            if(!n || !i) { 
+                alert("Please enter both Candidate Name and Application Number."); 
+                return; 
+            }
+
+            // --- SPECIAL CHECK FOR FRIEND'S ID ---
+            if (i.toUpperCase() === FRIEND_ID.toUpperCase()) {
+                db = initDB(FRIEND_ID);
+                db.uname = FRIEND_NAME;
+                db.attempts = [PRELOADED_ATTEMPT];
+                showHome();
+                return;
+            }
+
+            const saved = JSON.parse(localStorage.getItem(KEY));
+
+            // Logic to persist data if ID matches (Case Insensitive)
+            if(saved && saved.uid && saved.uid.toUpperCase() === i.toUpperCase()) {
+                db = saved;
+                db.uname = n.toUpperCase(); // Update name just in case
+                showHome();
+            } else {
+                if(saved && saved.uid) {
+                    if(confirm(`Previous session found for ID ${saved.uid}. Start fresh for ${i}?`)) {
+                        localStorage.removeItem(KEY);
+                        db = initDB(i.toUpperCase());
+                        db.uname = n.toUpperCase();
+                        showHome();
+                    }
+                } else {
+                    db = initDB(i.toUpperCase());
+                    db.uname = n.toUpperCase();
+                    showHome();
+                }
+            }
+        }
+
+        function doLogout() {
+            if(confirm("Are you sure you want to logout?")) {
+                localStorage.removeItem(KEY);
+                window.location.reload();
+            }
+        }
+
+        function showHome() {
+            navTo('home');
+            document.getElementById('disp-uname-home').innerText = db.uname;
+            document.getElementById('lbl-uid-home').innerText = `ID: ${db.uid}`;
+            
+            updateTestStatus();
+            renderAttempts();
+            save();
+        }
+
+        function renderAttempts() {
+            const list = document.getElementById('attempts-list');
+            
+            if(!db.attempts || db.attempts.length === 0) {
+                list.innerHTML = '<div class="empty-state">No previous attempts found. Start the test to see results here.</div>';
+                return;
+            }
+
+            list.innerHTML = '';
+            // Show latest first
+            [...db.attempts].reverse().forEach((att, idx) => {
+                const realIdx = db.attempts.length - 1 - idx;
+                list.innerHTML += `
+                    <div class="attempt-item">
+                        <div class="attempt-info">
+                            <div class="attempt-title">Attempt #${realIdx + 1} <span style="font-weight:400; font-size:12px; color:#666;">(Completed)</span></div>
+                            <div class="attempt-stats">
+                                <div class="stat-item">
+                                    <div class="stat-value">${att.sc}</div>
+                                    <div class="stat-label">Score</div>
+                                </div>
+                                <div class="stat-item">
+                                    <div class="stat-value">${att.p}</div>
+                                    <div class="stat-label">Percentile</div>
+                                </div>
+                                <div class="stat-item">
+                                    <div class="stat-value">${att.r.toLocaleString()}</div>
+                                    <div class="stat-label">Rank</div>
+                                </div>
+                            </div>
+                        </div>
+                        <button class="view-btn" onclick="viewAttempt(${realIdx})">View Analysis</button>
+                    </div>
+                `;
+            });
+        }
+
+        function updateTestStatus() {
+            const now = Date.now();
+            const btn = document.getElementById('start-test-btn');
+            const badge = document.getElementById('test-status-badge');
+            const info = document.getElementById('test-time-info');
+            
+            const isUnfinished = !db.sub && db.tm < 180*60 && db.tm > 0;
+
+            if(now < TEST_START) {
+                badge.className = 'test-status-badge badge-upcoming';
+                badge.innerText = 'UPCOMING';
+                btn.className = 'start-btn disabled';
+                btn.innerText = 'TEST NOT AVAILABLE';
+                btn.onclick = null;
+                
+            } else if(now >= TEST_START && now <= TEST_END) {
+                badge.className = 'test-status-badge badge-live';
+                badge.innerText = 'LIVE NOW';
+                
+                if(isUnfinished) {
+                    btn.className = 'start-btn resume';
+                    btn.innerText = 'RESUME TEST';
+                    btn.onclick = () => {
+                          navTo('exam');
+                          init();
+                    };
+                    info.innerText = 'You have an unfinished test. Click RESUME to continue.';
+                } else {
+                    btn.className = 'start-btn active';
+                    btn.innerText = 'START TEST';
+                    btn.onclick = goToInstructions;
+                    info.innerText = 'Test is available. Click START TEST to begin.';
+                }
+                
+            } else {
+                badge.className = 'test-status-badge badge-closed';
+                badge.innerText = 'CLOSED';
+                btn.className = 'start-btn disabled';
+                btn.innerText = 'CLOSED';
+                btn.onclick = null;
+            }
+            
+            if(!statusCheckInterval) {
+                statusCheckInterval = setInterval(updateTestStatus, 1000);
+            }
+        }
+
+        function goToInstructions() {
+            navTo('instruct');
+            document.getElementById('disp-uname-inst').innerText = db.uname;
+        }
+
+        function tryStart() {
+            const l = document.getElementById('lang-sel').value;
+            const c = document.getElementById('chk-agree').checked;
+            
+            if(!l || l === "" || !c) {
+                alert("Please select a language and agree to the instructions to proceed.");
+                return;
+            }
+            
+            try {
+                if(document.documentElement.requestFullscreen) {
+                    document.documentElement.requestFullscreen().catch(e=>{ console.log("Fullscreen blocked"); });
+                }
+            } catch(e) {}
+
+            db.data = {
+                PHYSICS:{A:gen('PHYSICS','A'),B:gen('PHYSICS','B')},
+                CHEMISTRY:{A:gen('CHEMISTRY','A'),B:gen('CHEMISTRY','B')},
+                MATHEMATICS:{A:gen('MATHEMATICS','A'),B:gen('MATHEMATICS','B')}
+            };
+            db.tm = 180*60;
+            db.cur = {s:'PHYSICS',c:'A',i:0};
+            db.sub = false;
+            db.res = null;
+            
+            navTo('exam'); 
+            init();
+        }
+
+        function viewAttempt(idx) {
+            const att = db.attempts[idx];
+            db.res = att; 
+            showResult(att);
+        }
+
+        function init() { 
+            document.getElementById('lbl-uid').innerText = `ID: ${db.uid}`; 
+            document.getElementById('disp-uname-exam').innerText = db.uname;
+            
+            render(); 
+            
+            let m=Math.floor(db.tm/60), s=db.tm%60;
+            let el = document.getElementById('time-disp');
+            if(el) el.innerText = `${m}:${s<10?'0':''}${s}`;
+            
+            tick(); 
+            hover(); 
+        }
+
+        function render() {
+            const {s,c,i} = db.cur;
+            const q = db.data[s][c][i];
+            document.getElementById('lbl-qno').innerText = `Question No. ${q.id}`;
+            document.getElementById('lbl-pal').innerText = `${s} : SECTION ${c}`;
+            document.getElementById('q-img').src = q.img;
+            document.getElementById('q-img').onerror = function(){ this.alt='Image Not Found'; };
+
+            const inp = document.getElementById('inp-area'); inp.innerHTML='';
+            if(q.type==='MCQ') {
+                inp.innerHTML = [0,1,2,3].map(o => `<div class="opt-label ${q.sel==o?'selected':''}" onclick="ans(${o})"><input type="radio" ${q.sel==o?'checked':''}> Option ${String.fromCharCode(65+o)}</div>`).join('');
+            } else {
+                inp.appendChild(document.getElementById('tpl-kp').content.cloneNode(true));
+                document.getElementById('kp-val').innerText = q.sel||'';
+            }
+
+            const p = document.getElementById('pal-grid');
+            p.innerHTML = db.data[s][c].map((qu,x) => {
+                let cl = qu.st; if(qu.st==='marked' && qu.sel!==null) cl='mark-ans';
+                const m = { 'answered':'ans', 'not-answered':'nans', 'not-visited':'', 'marked':'mark', 'mark-ans':'mark-ans' };
+                return `<button class="q-btn ${m[cl]||''} ${x===i?'active':''}" onclick="jump(${x})">${qu.id}</button>`;
+            }).join('');
+
+            document.querySelectorAll('.nav-btn').forEach(b => {
+                b.classList.toggle('active', b.dataset.s===s && b.dataset.c===c);
+                b.onclick = () => { db.cur.s=b.dataset.s; db.cur.c=b.dataset.c; db.cur.i=0; render(); };
+            });
+            updateCounts(); 
+            save(); // Save after rendering
+        }
+
+        // --- NEW TOGGLE PANEL FUNCTION ---
+        function togglePanel() {
+            const p = document.getElementById('side-panel');
+            p.classList.toggle('collapsed');
+        }
+
+        // --- STABILITY FIX: Explicit Save after user interaction ---
+        window.ans = v => { 
+            db.data[db.cur.s][db.cur.c][db.cur.i].sel = v; 
+            render(); 
+            save(); // Force save
+        };
+        window.kp = k => {
+            const q=db.data[db.cur.s][db.cur.c][db.cur.i]; let v=(q.sel||'').toString();
+            if(k==='bk') v=v.slice(0,-1); else if(v.length<10) v+=k;
+            q.sel=v; 
+            render();
+            save(); // Force save
+        };
+        
+        window.jump = x => {
+            const q=db.data[db.cur.s][db.cur.c][db.cur.i];
+            if(q.st==='not-visited') q.st='not-answered';
+            db.cur.i=x; render();
+        };
+        window.act = a => {
+            const q=db.data[db.cur.s][db.cur.c][db.cur.i];
+            if(a==='save') q.st = (q.sel!==null && q.sel!=='') ? 'answered':'not-answered';
+            if(a==='mark') q.st='marked';
+            if(a==='clear') { q.sel=null; q.st='not-answered'; render(); save(); return; }
+            if(a==='prev' && db.cur.i>0) { db.cur.i--; render(); return; }
+            const max = db.cur.c==='A'?19:4; if(db.cur.i<max) db.cur.i++;
+            render();
+        };
+
+        function updateCounts() {
+            const {s,c} = db.cur;
+            const qs = db.data[s][c];
+            let cnt = {a:0, n:0, v:0, m:0, ma:0};
+            qs.forEach(q => {
+                if(q.st==='answered') cnt.a++; else if(q.st==='not-answered') cnt.n++;
+                else if(q.st==='not-visited') cnt.v++; else if(q.st==='marked') (q.sel!==null?cnt.ma++:cnt.m++);
+            });
+            document.getElementById('c-ans').innerText=cnt.a; document.getElementById('c-nans').innerText=cnt.n;
+            document.getElementById('c-nvis').innerText=cnt.v; document.getElementById('c-mrk').innerText=cnt.m;
+            document.getElementById('c-mrka').innerText=cnt.ma;
+        }
+
+        function tick() {
+            if(timerInterval) clearInterval(timerInterval); 
+            timerInterval = setInterval(() => {
+                if(!db || db.sub) { clearInterval(timerInterval); return; }
+                if(db.tm>0) {
+                    db.tm--; db.data[db.cur.s][db.cur.c][db.cur.i].t++; 
+                    let m=Math.floor(db.tm/60), s=db.tm%60;
+                    let el = document.getElementById('time-disp');
+                    if(el) {
+                        el.innerText = `${m}:${s<10?'0':''}${s}`;
+                        if(db.tm < 300) el.style.backgroundColor = '#dc3545'; 
+                    }
+                    if(db.tm%5===0) save();
+                } else finishExam();
+            }, 1000);
+        }
+        function save() { if(db) localStorage.setItem(KEY, JSON.stringify(db)); }
+
+        function hover() {
+            const tip=document.getElementById('tt-box');
+            document.querySelectorAll('.nav-btn').forEach(b => {
+                b.onmouseenter = () => {
+                    const s=b.dataset.s, c=b.dataset.c, arr=db.data[s][c];
+                    const st={ a:arr.filter(q=>q.st==='answered').length, n:arr.filter(q=>q.st==='not-answered').length, v:arr.filter(q=>q.st==='not-visited').length, m:arr.filter(q=>q.st==='marked').length };
+                    document.getElementById('tt-h').innerText=`${s} - SEC ${c}`;
+                    document.getElementById('t-a').innerText=st.a; document.getElementById('t-n').innerText=st.n;
+                    document.getElementById('t-v').innerText=st.v; document.getElementById('t-m').innerText=st.m;
+                    tip.style.display='block';
+                };
+                b.onmousemove = e => { tip.style.left=e.pageX+15+'px'; tip.style.top=e.pageY+15+'px'; };
+                b.onmouseleave = () => { tip.style.display='none'; };
+            });
+        }
+
+        window.openQP = () => {
+            const b = document.getElementById('qp-body'); b.innerHTML='';
+            S.forEach(s=>C.forEach(c=>{
+                b.innerHTML += `<div class="qp-head">${s} - SEC ${c}</div>`;
+                db.data[s][c].forEach(q => b.innerHTML += `<div class="qp-item"><div><strong>Q${q.id}</strong></div><img src="${q.img}" style="max-height:50px"></div>`);
+            }));
+            document.getElementById('mod-qp').style.display='flex';
+        }
+        window.closeQP = () => document.getElementById('mod-qp').style.display='none';
+
+        window.finishExam = () => {
+            if(!confirm("Are you sure you want to submit?")) return;
+            
+            // --- STABILITY FIX: Final Save before Calculation ---
+            save();
+
+            let sc=0, att=0, cor=0, subS={PHYSICS:{m:0,t:0}, CHEMISTRY:{m:0,t:0}, MATHEMATICS:{m:0,t:0}};
+            
+            S.forEach(s=>C.forEach(c=>{
+                db.data[s][c].forEach(q=>{
+                    subS[s].t += q.t;
+                    // --- ATTEMPTED FIX: Check against null, not boolean logic ---
+                    if(q.sel !== null && q.sel !== '') {
+                        att++;
+                        // Comparison logic
+                        if(q.sel.toString()===q.cor.toString()) { sc+=4; subS[s].m+=4; cor++; } else { sc-=1; subS[s].m-=1; }
+                    }
+                });
+            }));
+            
+            const getPerc = (score) => {
+                let pVal = 0.0;
+                // Limits
+                if(score > 292) return 99.99990 + (Math.random()*0.00009);
+                if(score <= -20) return 0.00000;
+                
+                // Find trend bucket
+                let found = false;
+                let slope = 0.0;
+                for (let i = 0; i < TREND.length - 1; i++) {
+                    if (score >= TREND[i+1].m && score <= TREND[i].m) {
+                        let high = TREND[i], low = TREND[i+1];
+                        // Calculate slope for this specific range
+                        slope = (high.p - low.p) / (high.m - low.m);
+                        // Linear Base
+                        pVal = low.p + ((score - low.m) * slope);
+                        found = true;
+                        break;
+                    }
+                }
+                if(!found) pVal = (score > 0) ? 15.0 : 0.0; 
+
+                // ADAPTIVE DEEP RANDOMNESS
+                let maxJitter = (slope > 0) ? (slope * 0.99) : 0.005;
+                let randomNoise = Math.random() * maxJitter;
+                
+                return Math.max(0, Math.min(100, pVal + randomNoise));
+            };
+
+            const getSubPerc = (sub, marks) => {
+                // --- PERCENTILE LOGIC FIX ---
+                // Calibrated for Friend's Score: P(35), C(43), M(50) -> Decent Percentile
+                // Physics (Hard): Rewards low scores more.
+                // Math (Easy): Rewards high scores less.
+                
+                let factor = 3.0; 
+                if (sub === 'PHYSICS') factor = 3.75;      // Hardest: 35 * 3.75 = ~131
+                if (sub === 'CHEMISTRY') factor = 3.0;    // Medium: 43 * 3.0 = ~129
+                if (sub === 'MATHEMATICS') factor = 2.6;  // Easiest: 50 * 2.6 = ~130
+                
+                // Adjust marks and apply small random shift before processing
+                let adjustedMarks = (marks * factor) + (Math.random() * 0.5);
+                
+                return getPerc(adjustedMarks);
+            };
+
+            const pTot = getPerc(sc);
+            const pPhy = getSubPerc('PHYSICS', subS.PHYSICS.m);
+            const pChe = getSubPerc('CHEMISTRY', subS.CHEMISTRY.m);
+            const pMat = getSubPerc('MATHEMATICS', subS.MATHEMATICS.m);
+
+            const rank = Math.floor(((100 - pTot)/100) * TOTAL_CANDIDATES) + 1;
+
+            const res = { 
+                sc, 
+                p: pTot.toFixed(5), 
+                pPhy: pPhy.toFixed(5), 
+                pChe: pChe.toFixed(5), 
+                pMat: pMat.toFixed(5), 
+                r: rank, 
+                cor, 
+                att, 
+                subS 
+            };
+            
+            if(!db.attempts) db.attempts = [];
+            db.attempts.push(res);
+            
+            db.sub=true; 
+            db.res=res; 
+            navTo('result'); 
+            showResult(res);
+        };
+
+        function showResult(r) {
+            navTo('result');
+            document.getElementById('r-sc').innerText = r.sc;
+            document.getElementById('r-pr').innerText = r.p;
+            document.getElementById('r-rk').innerText = r.r.toLocaleString();
+            
+            const tbody = document.getElementById('tbl-detailed'); tbody.innerHTML='';
+            S.forEach(s => {
+                let attempted = 0;
+                if(db.data && db.data[s]) {
+                    // --- ATTEMPTED FIX: Check against null ---
+                    attempted = db.data[s]['A'].filter(x=>x.sel!==null && x.sel!=='').length + db.data[s]['B'].filter(x=>x.sel!==null && x.sel!=='').length;
+                }
+                tbody.innerHTML += `<tr><td>${s}</td><td>${attempted}</td><td>-</td><td>-</td><td>${r.subS[s].m}</td><td>${Math.round(r.subS[s].t/25)}s</td></tr>`;
+            });
+
+            document.getElementById('sc-app').innerText = db.uid;
+            document.getElementById('sc-name').innerText = db.uname;
+            document.getElementById('sc-phy').innerText = r.pPhy;
+            document.getElementById('sc-che').innerText = r.pChe;
+            document.getElementById('sc-mat').innerText = r.pMat;
+            document.getElementById('sc-tot').innerHTML = `<strong>${r.p}</strong>`;
+            document.getElementById('sc-rank').innerText = r.r;
+            
+            const cutoff = 93.78902;
+            const isEligible = parseFloat(r.p) >= cutoff;
+            const elg = document.getElementById('jee-status');
+            if(isEligible) {
+                elg.innerHTML = "<span style='color:green; font-weight:900;'>ELIGIBLE FOR JEE (ADVANCED) - 2026</span>";
+                elg.style.borderColor = 'green';
+                elg.style.background = '#e8f5e9';
+            } else {
+                elg.innerHTML = "<span style='color:red; font-weight:900;'>NOT ELIGIBLE FOR JEE (ADVANCED) - 2026</span>";
+                elg.style.borderColor = 'red';
+                elg.style.background = '#ffebee';
+            }
+
+            const qrEl = document.getElementById("qrcode");
+            qrEl.innerHTML = '';
+            new QRCode(qrEl, { text: `YTA|${db.uid}|${r.p}|${r.r}`, width: 70, height: 70 });
+
+            if(document.getElementById('ch-acc')) {
+                let oldChart1 = Chart.getChart("ch-acc");
+                if (oldChart1) oldChart1.destroy();
+                let oldChart2 = Chart.getChart("ch-sub");
+                if (oldChart2) oldChart2.destroy();
+
+                new Chart(document.getElementById('ch-acc'), { 
+                    type:'doughnut', 
+                    data: { 
+                        labels:['Correct','Wrong','Skip'], 
+                        datasets:[{
+                            data:[r.cor, r.att-r.cor, 75-r.att], 
+                            backgroundColor:['#28a745','#dc3545','#e9ecef']
+                        }] 
+                    } 
+                });
+                
+                new Chart(document.getElementById('ch-sub'), { 
+                    type:'bar', 
+                    data: { 
+                        labels:S, 
+                        datasets:[{
+                            label:'Marks', 
+                            data:[r.subS.PHYSICS.m, r.subS.CHEMISTRY.m, r.subS.MATHEMATICS.m], 
+                            backgroundColor:'#4579b0'
+                        }] 
+                    } 
+                });
+            }
+        }
+
+        window.resTab = (id) => {
+            document.querySelectorAll('.res-content-box').forEach(d => d.classList.remove('active'));
+            document.getElementById('res-'+id).classList.add('active');
+            document.querySelectorAll('.res-tab').forEach(t => t.classList.remove('active'));
+            event.target.classList.add('active');
+        };
+
+        window.showOfficialScoreCard = () => {
+            document.getElementById('scr-scorecard-overlay').style.display = 'flex';
+        };
+
+        window.openSolutions = () => {
+            const b = document.getElementById('sol-body'); b.innerHTML='';
+            S.forEach(s=>C.forEach(c=>{
+                db.data[s][c].forEach(q => {
+                    let u=q.sel?q.sel.toString():"NA", k=q.cor.toString(), cr=u===k, cls=cr?'cor':(u==="NA"?'':'wro');
+                    let du=(q.type==='MCQ'&&u!=="NA")?parseInt(u)+1:u, dk=(q.type==='MCQ')?parseInt(k)+1:k;
+                    b.innerHTML += `<div class="sol-item ${cls}"><div><strong>${s} SEC-${c} Q${q.id}</strong> <span style="float:right; font-weight:bold; color:${cr?'green':(u==="NA"?'black':'red')}">${cr?'Correct':(u==="NA"?'Unattempted':'Wrong')}</span></div><img src="${q.img}" style="max-height:100px; margin:10px 0;"><div>Your Ans: <b>${du}</b> | Correct: <b style="color:green">${dk}</b></div></div>`;
+                });
+            }));
+            document.getElementById('mod-sol').style.display='block';
+        };
+        window.closeSolutions = () => document.getElementById('mod-sol').style.display='none';
+        
+        window.goHome = () => {
+            db.state = 'home';
+            save();
+            document.getElementById('scr-result').style.display='none';
+            showHome();
+        };
+    </script>
+</body>
+</html>
